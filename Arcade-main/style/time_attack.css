@@ -1,0 +1,212 @@
+/* Cyber Terminal Container */
+.cyber-terminal {
+    width: 100%;
+    background: #05030a;
+    border: 2px solid var(--active-terminal-color, var(--neon-blue));
+    border-radius: 12px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.7),
+        0 0 15px rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 25px;
+    flex: 1;
+    transition: border-color 0.3s;
+}
+
+.terminal-header {
+    background: rgba(18, 12, 36, 0.9);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.terminal-title {
+    font-family: var(--font-sub);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    margin-left: 10px;
+}
+
+/* Hidden input that captures keyboard focus */
+.hidden-input {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.terminal-body {
+    flex: 1;
+    padding: 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: text;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Monospaced text blocks */
+.typing-text-block {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    width: 100%;
+    word-wrap: break-word;
+    user-select: none;
+}
+
+/* Character highlight states */
+.typing-text-block span {
+    color: #3b4252;
+    transition: all 0.1s;
+    position: relative;
+}
+
+.typing-text-block span.char-correct {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.4);
+}
+
+.typing-text-block span.char-incorrect {
+    color: var(--neon-red);
+    text-shadow: 0 0 5px rgba(255, 42, 95, 0.4);
+    background-color: rgba(255, 42, 95, 0.15);
+    animation: typoGlow 0.2s alternate infinite;
+}
+
+/* Blinking cursor on current letter */
+.typing-text-block span.char-current {
+    color: #eceff4;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-bottom: 3px solid var(--active-terminal-color, var(--neon-blue));
+    animation: cursorBlink 0.8s steps(2, start) infinite;
+}
+
+/* Interactive start prompt overlays */
+.prompt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #05030a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--active-terminal-color, var(--neon-blue));
+    text-shadow: var(--glow-blue);
+    letter-spacing: 1.5px;
+    z-index: 15;
+    transition: all 0.3s;
+    text-align: center;
+    padding: 20px;
+    animation: overlayPulse 1.5s infiniteAlternate;
+}
+
+/* Live Stats Meters Row */
+.stat-meters-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+.stat-meter-box {
+    background: rgba(18, 12, 36, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 4px solid var(--stat-color);
+}
+
+.stat-meter-label {
+    font-family: var(--font-sub);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-meter-value {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Time Attack Timer styles */
+.turn-timer-text {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+    text-shadow: var(--glow-blue);
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.turn-timer-text.warning-flash {
+    color: var(--neon-red);
+    text-shadow: var(--glow-red);
+    animation: timerPulse 0.5s infinite alternate;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { border-bottom-color: transparent; }
+    50% { border-bottom-color: var(--active-terminal-color, var(--neon-blue)); }
+}
+
+@keyframes overlayPulse {
+    from { opacity: 0.85; }
+    to { opacity: 1; text-shadow: 0 0 16px var(--active-terminal-color); }
+}
+
+@keyframes typoGlow {
+    from { background-color: rgba(255, 42, 95, 0.1); }
+    to { background-color: rgba(255, 42, 95, 0.3); }
+}
+
+@keyframes timerPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@media (max-width: 600px) {
+    .stat-meters-row {
+        gap: 6px;
+    }
+    .stat-meter-box {
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+    .stat-meter-value {
+        font-size: 1.2rem;
+    }
+}

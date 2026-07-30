@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Arcade: Multiplayer Hub</title>
+    <link rel="stylesheet" href="../style/common.css">
+    <link rel="stylesheet" href="../style/landing.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <div class="app-container">
+        <!-- Header Console Bar -->
+        <header class="app-header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 512 512">
+                    <path d="M432 176H80c-26.51 0-48 21.49-48 48v192c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V224c0-26.51-21.49-48-48-48zm-224 192c0 8.84-7.16 16-16 16h-32v32c0 8.84-7.16 16-16 16h-32c-8.84 0-16-7.16-16-16v-32h-32c-8.84 0-16-7.16-16-16v-32c0-8.84 7.16-16 16-16h32v-32c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v32h32c8.84 0 16 7.16 16 16v32zm144-16c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32zm64 64c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32zM176 64h160c8.84 0 16 7.16 16 16v48H160V80c0-8.84 7.16-16 16-16z"/>
+                </svg>
+                <h1 class="logo-text">NEON ARCADE</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>SYSTEM HUB ONLINE</span>
+            </div>
+        </header>
+
+        <!-- MAIN LANDING SCREEN -->
+        <main class="screen" style="padding: 24px 40px;">
+            <div class="landing-content" style="gap: 24px;">
+                <div class="headline">
+                    <h2>Select Your Simulation</h2>
+                    <p>6 mind-refreshing strategy and reaction games. Fully scalable up to 8 players.</p>
+                </div>
+
+                <!-- Game Selection Cards Grid (6 games) -->
+                <div class="game-modes-grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1050px;">
+                    <!-- Tic-Tac-Toe Card -->
+                    <div class="game-card" data-game="ttt" style="--selected-color: var(--neon-blue); padding: 16px;">
+                        <svg class="game-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-blue)" stroke-width="2" style="width: 44px; height: 44px; margin-bottom: 12px;">
+                            <line x1="9" y1="1" x2="9" y2="23"></line>
+                            <line x1="15" y1="1" x2="15" y2="23"></line>
+                            <line x1="1" y1="9" x2="23" y2="9"></line>
+                            <line x1="1" y1="15" x2="23" y2="15"></line>
+                        </svg>
+                        <h3 class="game-card-title" style="color: var(--neon-blue); font-size: 1.1rem; margin-bottom: 6px;">Tic-Tac-Toe Arena</h3>
+                        <p class="game-card-desc" style="font-size: 0.8rem; line-height: 1.4;">Scale the grid from 3x3 to 8x8 based on players count. Align icons to win.</p>
+                    </div>
+
+                    <!-- Dots & Boxes Card -->
+                    <div class="game-card" data-game="dots" style="--selected-color: var(--neon-purple); padding: 16px;">
+                        <svg class="game-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-purple)" stroke-width="2" style="width: 44px; height: 44px; margin-bottom: 12px;">
+                            <circle cx="5" cy="5" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="12" cy="5" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="19" cy="5" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="5" cy="12" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="12" cy="12" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="19" cy="12" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="5" cy="19" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="12" cy="19" r="2" fill="var(--neon-purple)"></circle>
+                            <circle cx="19" cy="19" r="2" fill="var(--neon-purple)"></circle>
+                            <line x1="5" y1="5" x2="12" y2="5" stroke-dasharray="2 2"></line>
+                            <line x1="5" y1="5" x2="5" y2="12" stroke-dasharray="2 2"></line>
+                        </svg>
+                        <h3 class="game-card-title" style="color: var(--neon-purple); font-size: 1.1rem; margin-bottom: 6px;">Dots & Boxes Arena</h3>
+                        <p class="game-card-desc" style="font-size: 0.8rem; line-height: 1.4;">Draw lines to claim boxes. Score points and secure extra turn cycles.</p>
+                    </div>
+
+                    <!-- Dice Race Card -->
+                    <div class="game-card" data-game="dice" style="--selected-color: var(--neon-green); padding: 16px;">
+                        <svg class="game-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" style="width: 44px; height: 44px; margin-bottom: 12px;">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5" fill="var(--neon-green)"></circle>
+                            <circle cx="15.5" cy="8.5" r="1.5" fill="var(--neon-green)"></circle>
+                            <circle cx="8.5" cy="15.5" r="1.5" fill="var(--neon-green)"></circle>
+                            <circle cx="15.5" cy="15.5" r="1.5" fill="var(--neon-green)"></circle>
+                            <circle cx="12" cy="12" r="1.5" fill="var(--neon-green)"></circle>
+                        </svg>
+                        <h3 class="game-card-title" style="color: var(--neon-green); font-size: 1.1rem; margin-bottom: 6px;">Dice Race Arena</h3>
+                        <p class="game-card-desc" style="font-size: 0.8rem; line-height: 1.4;">Roll and navigate a high-tech game track. Land on Boosts, Traps, or Warp gates.</p>
+                    </div>
+
+                    <!-- Maze Card -->
+                    <div class="game-card" data-game="maze" style="--selected-color: var(--neon-pink); padding: 16px;">
+                        <svg class="game-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-pink)" stroke-width="2" style="width: 44px; height: 44px; margin-bottom: 12px;">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <path d="M9 3v6h6V3"></path>
+                            <path d="M3 9h6v6H3"></path>
+                            <path d="M15 15h6v6h-6zm-6 0h6v-6H9z"></path>
+                        </svg>
+                        <h3 class="game-card-title" style="color: var(--neon-pink); font-size: 1.1rem; margin-bottom: 6px;">Cyber Maze Memory</h3>
+                        <p class="game-card-desc" style="font-size: 0.8rem; line-height: 1.4;">Memorize a flashing safe path on a 6x6 grid. Step wrong and reset back to start.</p>
+                    </div>
+
+                    <!-- Reflex Card -->
+                    <div class="game-card" data-game="reflex" style="--selected-color: var(--neon-red); padding: 16px;">
+                        <svg class="game-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-red)" stroke-width="2" style="width: 44px; height: 44px; margin-bottom: 12px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <h3 class="game-card-title" style="color: var(--neon-red); font-size: 1.1rem; margin-bottom: 6px;">Neon Reflex Arena</h3>
+                        <p class="game-card-desc" style="font-size: 0.8rem; line-height: 1.4;">React in milliseconds! Click your control pad when the central screen glows.</p>
+                    </div>
+
+                    <!-- Cyber Type Battle Card -->
+                    <div class="game-card" data-game="time_attack" style="--selected-color: var(--neon-yellow); padding: 16px;">
+                        <svg class="game-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-yellow)" stroke-width="2" style="width: 44px; height: 44px; margin-bottom: 12px;">
+                            <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                            <line x1="6" y1="8" x2="6.01" y2="8"></line>
+                            <line x1="10" y1="8" x2="14" y2="8"></line>
+                            <line x1="18" y1="8" x2="18.01" y2="8"></line>
+                            <line x1="6" y1="12" x2="18" y2="12"></line>
+                            <line x1="6" y1="16" x2="18" y2="16"></line>
+                        </svg>
+                        <h3 class="game-card-title" style="color: var(--neon-yellow); font-size: 1.1rem; margin-bottom: 6px;">Cyber Type Battle</h3>
+                        <p class="game-card-desc" style="font-size: 0.8rem; line-height: 1.4;">Type terminal overrides as fast as possible. Highlights correct keys and mistakes. Panic timer countdown!</p>
+                    </div>
+                </div>
+
+                <!-- Player Count Selector -->
+                <div class="setup-option-box" style="padding: 12px 20px; gap: 8px;">
+                    <h4 class="setup-option-title" style="font-size: 1rem;">Number of Players</h4>
+                    <div class="player-selector-group">
+                        <button class="selector-btn active" data-count="2">2</button>
+                        <button class="selector-btn" data-count="3">3</button>
+                        <button class="selector-btn" data-count="4">4</button>
+                        <button class="selector-btn" data-count="5">5</button>
+                        <button class="selector-btn" data-count="6">6</button>
+                        <button class="selector-btn" data-count="7">7</button>
+                        <button class="selector-btn" data-count="8">8</button>
+                    </div>
+                </div>
+
+                <!-- Play Button -->
+                <button id="btn-to-setup" class="btn-primary" disabled style="padding: 12px 30px;">Initialize Setup</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../script/common.js"></script>
+    <script src="../script/landing.js"></script>
+</body>
+</html>

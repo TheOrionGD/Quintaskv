@@ -1,0 +1,233 @@
+.dice-race-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.dice-race-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 580px;
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.race-tile {
+    aspect-ratio: 1;
+    background: rgba(18, 12, 36, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 6px;
+    transition: all 0.3s;
+}
+
+.race-tile-number {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 0.75rem;
+    color: #475569;
+    font-family: var(--font-heading);
+}
+
+.race-tile.special-tile {
+    border-width: 1.5px;
+    background: rgba(25, 20, 50, 0.8);
+}
+
+.race-tile.tile-start {
+    border-color: var(--neon-blue);
+    box-shadow: inset 0 0 8px rgba(5, 217, 232, 0.1);
+}
+.race-tile.tile-start::after {
+    content: 'START';
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    color: var(--neon-blue);
+    bottom: 2px;
+}
+
+.race-tile.tile-finish {
+    border-color: var(--neon-pink);
+    box-shadow: inset 0 0 8px rgba(255, 0, 127, 0.1);
+}
+.race-tile.tile-finish::after {
+    content: 'GOAL';
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    color: var(--neon-pink);
+    bottom: 2px;
+}
+
+.race-tile.tile-boost {
+    border-color: var(--neon-green);
+    box-shadow: inset 0 0 8px rgba(57, 255, 20, 0.15);
+}
+.race-tile.tile-boost::after {
+    content: 'BOOST';
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    color: var(--neon-green);
+    bottom: 2px;
+}
+
+.race-tile.tile-trap {
+    border-color: var(--neon-red);
+    box-shadow: inset 0 0 8px rgba(255, 42, 95, 0.15);
+}
+.race-tile.tile-trap::after {
+    content: 'TRAP';
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    color: var(--neon-red);
+    bottom: 2px;
+}
+
+.race-tile.tile-teleport {
+    border-color: var(--neon-purple);
+    box-shadow: inset 0 0 8px rgba(176, 38, 255, 0.15);
+}
+.race-tile.tile-teleport::after {
+    content: 'WARP';
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    color: var(--neon-purple);
+    bottom: 2px;
+}
+
+/* Tokens positioning */
+.tile-tokens-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    margin-top: 14px;
+}
+
+.race-token {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--token-color);
+    box-shadow: 0 0 8px var(--token-color);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    border: 1px solid #fff;
+}
+
+/* Dice roll dashboard styles */
+.dice-action-area {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: rgba(18, 12, 36, 0.5);
+    border: 1px solid var(--border-color);
+    padding: 15px 30px;
+    border-radius: 16px;
+}
+
+.dice-container {
+    perspective: 400px;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+}
+
+.dice-cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.dice-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-surface-solid);
+    border: 2px solid var(--neon-blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: inset 0 0 10px rgba(5, 217, 232, 0.3);
+}
+
+/* 3D Dice rotation transforms */
+.dice-cube[data-value="1"] { transform: rotateY(0deg); }
+.dice-cube[data-value="2"] { transform: rotateY(-90deg); }
+.dice-cube[data-value="3"] { transform: rotateX(-90deg); }
+.dice-cube[data-value="4"] { transform: rotateX(90deg); }
+.dice-cube[data-value="5"] { transform: rotateY(90deg); }
+.dice-cube[data-value="6"] { transform: rotateY(180deg); }
+
+.dice-cube.shaking {
+    animation: diceShake 0.4s linear infinite;
+}
+
+.dice-label {
+    font-family: var(--font-sub);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.dice-value-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--neon-blue);
+    text-shadow: var(--glow-blue);
+}
+
+/* Time Attack Timer Text */
+.turn-timer-text {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+    text-shadow: var(--glow-blue);
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.turn-timer-text.warning-flash {
+    color: var(--neon-red);
+    text-shadow: var(--glow-red);
+    animation: timerPulse 0.5s infinite alternate;
+}
+
+@keyframes timerPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes diceShake {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    20% { transform: rotateX(45deg) rotateY(90deg) translateZ(10px); }
+    40% { transform: rotateX(-45deg) rotateY(180deg) translateY(-10px); }
+    60% { transform: rotateX(90deg) rotateY(-90deg) translateX(10px); }
+    80% { transform: rotateX(-90deg) rotateY(0deg) translateY(10px); }
+    100% { transform: rotateX(0deg) rotateY(360deg); }
+}

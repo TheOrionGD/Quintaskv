@@ -1,0 +1,93 @@
+.dots-board {
+    position: relative;
+    background: rgba(18, 12, 36, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dots-container {
+    position: relative;
+}
+
+.dot-node {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: #475569;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s;
+}
+
+.dot-node.active-glow {
+    background-color: #fff;
+    box-shadow: 0 0 10px #fff;
+}
+
+.dot-line {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    z-index: 5;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.dot-line:hover:not(.claimed) {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.dot-line.claimed {
+    background-color: var(--line-color);
+    box-shadow: 0 0 8px var(--line-color);
+    cursor: default;
+}
+
+.dot-line.horizontal {
+    height: 8px;
+    transform: translateY(-50%);
+}
+
+.dot-line.vertical {
+    width: 8px;
+    transform: translateX(-50%);
+}
+
+.dots-box {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translate(-50%, -50%) scale(0);
+}
+
+.dots-box.claimed {
+    transform: translate(-50%, -50%) scale(1);
+    background-color: var(--box-bg-color);
+    border: 1px solid var(--box-border-color);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.dots-box-icon {
+    width: 50%;
+    height: 50%;
+    fill: var(--box-border-color);
+    filter: drop-shadow(0 0 4px var(--box-border-color));
+}
+
+@media (max-width: 600px) {
+    .dots-board {
+        padding: 8px;
+    }
+    /* We don't change grid gap here as dots-board doesn't use gap */
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Arcade: Neon Dice Race Arena</title>
+    <link rel="stylesheet" href="../style/common.css">
+    <link rel="stylesheet" href="../style/dice.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <div class="app-container">
+        <!-- Floating canvas for confetti celebrations -->
+        <canvas id="celebration-canvas"></canvas>
+
+        <!-- Header Console Bar -->
+        <header class="app-header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 512 512">
+                    <path d="M432 176H80c-26.51 0-48 21.49-48 48v192c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V224c0-26.51-21.49-48-48-48zm-224 192c0 8.84-7.16 16-16 16h-32v32c0 8.84-7.16 16-16 16h-32c-8.84 0-16-7.16-16-16v-32h-32c-8.84 0-16-7.16-16-16v-32c0-8.84 7.16-16 16-16h32v-32c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v32h32c8.84 0 16 7.16 16 16v32zm144-16c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32zm64 64c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32zM176 64h160c8.84 0 16 7.16 16 16v48H160V80c0-8.84 7.16-16 16-16z"/>
+                </svg>
+                <h1 class="logo-text">NEON ARCADE</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>NEON DICE RACE SIMULATION</span>
+            </div>
+        </header>
+
+        <!-- MAIN INTERFACE LAYOUT -->
+        <main class="screen">
+            <div class="playground-container">
+                <!-- Left Section: Game Stage Area -->
+                <div class="game-stage-wrapper">
+                    <div class="stage-header">
+                        <div id="active-turn-announcer" class="active-turn-announcer">
+                            System Active: <span id="current-player-name">Player X</span>'s Turn
+                        </div>
+                        <div id="turn-timer-display" class="turn-timer-text">TIME: 3.0s</div>
+                    </div>
+
+                    <!-- Dice Race Game Board dynamic layout -->
+                    <div id="game-board-container" style="width: 100%; display: flex; justify-content: center; align-items: center;">
+                        <!-- Serpent Board path is generated dynamically in dice.js -->
+                    </div>
+
+                    <!-- Gameplay Tip Box -->
+                    <div class="simulation-tip-box">
+                        <span class="tip-label">SYSTEM TIP:</span>
+                        <span class="tip-text">Roll dice. Green boosts advance you, red traps slip you back, purple warps swap with the leader.</span>
+                    </div>
+
+                    <!-- Winner Overlay inside stage -->
+                    <div id="winner-overlay" class="winner-overlay">
+                        <div class="winner-card">
+                            <svg class="winner-avatar" viewBox="0 0 512 512" id="winner-avatar-svg"></svg>
+                            <div class="winner-title">Victory Fanfare</div>
+                            <div class="winner-name" id="winner-display-name">Player Wins!</div>
+                            <p class="winner-desc" id="winner-display-desc">The simulation has concluded.</p>
+                            <div style="display: flex; gap: 15px; margin-top: 10px;">
+                                <button id="btn-winner-restart" class="btn-primary">Play Again</button>
+                                <button id="btn-winner-quit" class="btn-secondary">Quit Simulation</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section: Scoreboard & Simulation Console -->
+                <div class="sidebar-panel">
+                    <div class="sidebar-header">
+                        <h3>Simulation Scoreboard</h3>
+                    </div>
+                    <div id="game-panel-list" class="game-panel-list">
+                        <!-- Scoreboard sidebar items injected in dice.js -->
+                    </div>
+                    <div class="sidebar-footer">
+                        <button id="btn-restart-game" class="btn-secondary" style="width: 100%;">Reset Simulation</button>
+                        <button id="btn-abort-game" class="btn-secondary" style="width: 100%; border-color: rgba(255, 42, 95, 0.3); color: var(--neon-red);">Abort Simulation</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../script/common.js"></script>
+    <script src="../script/dice.js"></script>
+</body>
+</html>

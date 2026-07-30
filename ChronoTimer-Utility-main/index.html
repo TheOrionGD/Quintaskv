@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ChronoTimer - A premium, high-precision timing utility featuring a stopwatch, countdown timer, and Pomodoro focus helper with synthesized audio cues.">
+  <title>ChronoTimer Utility</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="M20 12h2"></path>
+          <path d="M2 12h2"></path>
+        </svg>
+        <span class="logo-text">ChronoTimer <span class="logo-accent">Utility</span></span>
+      </div>
+      <div class="header-actions">
+        <button id="shortcutsBtn" class="icon-btn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+            <line x1="6" y1="8" x2="6.01" y2="8"></line>
+            <line x1="10" y1="8" x2="10.01" y2="8"></line>
+            <line x1="14" y1="8" x2="14.01" y2="8"></line>
+            <line x1="18" y1="8" x2="18.01" y2="8"></line>
+            <line x1="6" y1="12" x2="6.01" y2="12"></line>
+            <line x1="10" y1="12" x2="14.01" y2="12"></line>
+            <line x1="18" y1="12" x2="18.01" y2="12"></line>
+            <line x1="6" y1="16" x2="6.01" y2="16"></line>
+            <line x1="10" y1="16" x2="10.01" y2="16"></line>
+            <line x1="14" y1="16" x2="14.01" y2="16"></line>
+            <line x1="18" y1="16" x2="18.01" y2="16"></line>
+          </svg>
+        </button>
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="sound-off-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tab Bar -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="stopwatch" id="tab-stopwatch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="tab-icon">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        Stopwatch
+      </button>
+      <button class="tab-btn" data-tab="timer" id="tab-timer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="tab-icon">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        Timer
+      </button>
+      <button class="tab-btn" data-tab="pomodoro" id="tab-pomodoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="tab-icon">
+          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+          <path d="M12 6v6l4 2"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        Pomodoro
+      </button>
+    </nav>
+
+    <!-- Main Content Panels -->
+    <main class="app-main">
+
+      <!-- Panel: Stopwatch -->
+      <section id="stopwatchPanel" class="tab-panel active" aria-labelledby="tab-stopwatch">
+        <div class="display-container stopwatch-display">
+          <div id="swDisplay" class="timer-digits">00:00:00<span class="ms-digits">.00</span></div>
+        </div>
+
+        <div class="controls-row">
+          <button id="swStartPauseBtn" class="btn btn-primary btn-start">
+            <span class="btn-text">Start</span>
+          </button>
+          <button id="swLapBtn" class="btn btn-secondary" disabled>
+            <span class="btn-text">Lap</span>
+          </button>
+          <button id="swResetBtn" class="btn btn-danger" disabled>
+            <span class="btn-text">Reset</span>
+          </button>
+        </div>
+
+        <div class="laps-container">
+          <div class="laps-header">
+            <h3>Recorded Laps</h3>
+            <button id="exportLapsBtn" class="btn-text-action hidden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="action-icon">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export CSV
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table class="laps-table">
+              <thead>
+                <tr>
+                  <th>Lap</th>
+                  <th>Split Time</th>
+                  <th>Total Time</th>
+                  <th>Relative</th>
+                </tr>
+              </thead>
+              <tbody id="lapsTableBody">
+                <tr class="no-laps-row">
+                  <td colspan="4">No laps recorded yet. Click 'Lap' when running.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Timer -->
+      <section id="timerPanel" class="tab-panel" aria-labelledby="tab-timer">
+        <div class="timer-visual-container">
+          <svg class="progress-ring-svg" viewBox="0 0 220 220">
+            <circle class="progress-ring-bg" cx="110" cy="110" r="100"></circle>
+            <circle id="timerProgressCircle" class="progress-ring-fill" cx="110" cy="110" r="100"></circle>
+          </svg>
+          <div class="timer-visual-content">
+            <!-- Normal view: show the time running or default -->
+            <div id="timerDisplay" class="timer-digits">00:00:00</div>
+          </div>
+        </div>
+
+        <!-- Custom Duration Setup (Visible when paused/reset) -->
+        <div id="timerSetup" class="setup-container">
+          <div class="setup-label">Set Duration</div>
+          <div class="picker-row">
+            <div class="picker-group">
+              <input type="number" id="timerHours" min="0" max="99" value="0" placeholder="00" aria-label="Hours">
+              <span>h</span>
+            </div>
+            <div class="picker-colon">:</div>
+            <div class="picker-group">
+              <input type="number" id="timerMinutes" min="0" max="59" value="10" placeholder="00" aria-label="Minutes">
+              <span>m</span>
+            </div>
+            <div class="picker-colon">:</div>
+            <div class="picker-group">
+              <input type="number" id="timerSeconds" min="0" max="59" value="0" placeholder="00" aria-label="Seconds">
+              <span>s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="presets-row">
+          <button class="preset-btn" data-seconds="60">1 Min</button>
+          <button class="preset-btn" data-seconds="300">5 Min</button>
+          <button class="preset-btn" data-seconds="600">10 Min</button>
+          <button class="preset-btn" data-seconds="1800">30 Min</button>
+        </div>
+
+        <div class="controls-row">
+          <button id="timerStartPauseBtn" class="btn btn-primary btn-start">
+            <span class="btn-text">Start</span>
+          </button>
+          <button id="timerResetBtn" class="btn btn-danger" disabled>
+            <span class="btn-text">Reset</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Panel: Pomodoro -->
+      <section id="pomodoroPanel" class="tab-panel" aria-labelledby="tab-pomodoro">
+        <div class="pomo-status-wrapper">
+          <span id="pomoStatusBadge" class="status-badge pomo-work">Focus Session</span>
+          <div class="pomo-cycle-dots" id="pomoCycleDots">
+            <span class="cycle-dot active"></span>
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+          </div>
+        </div>
+
+        <div class="timer-visual-container">
+          <svg class="progress-ring-svg" viewBox="0 0 220 220">
+            <circle class="progress-ring-bg" cx="110" cy="110" r="100"></circle>
+            <circle id="pomoProgressCircle" class="progress-ring-fill pomo-fill" cx="110" cy="110" r="100"></circle>
+          </svg>
+          <div class="timer-visual-content">
+            <div id="pomoDisplay" class="timer-digits">25:00</div>
+          </div>
+        </div>
+
+        <div class="presets-row pomo-options">
+          <div class="option-field">
+            <label for="pomoWorkDuration">Work</label>
+            <input type="number" id="pomoWorkDuration" min="1" max="60" value="25" aria-label="Work minutes">
+          </div>
+          <div class="option-field">
+            <label for="pomoShortDuration">Short</label>
+            <input type="number" id="pomoShortDuration" min="1" max="30" value="5" aria-label="Short break minutes">
+          </div>
+          <div class="option-field">
+            <label for="pomoLongDuration">Long</label>
+            <input type="number" id="pomoLongDuration" min="1" max="60" value="15" aria-label="Long break minutes">
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button id="pomoStartPauseBtn" class="btn btn-primary btn-start">
+            <span class="btn-text">Start Focus</span>
+          </button>
+          <button id="pomoSkipBtn" class="btn btn-secondary">
+            <span class="btn-text">Skip</span>
+          </button>
+          <button id="pomoResetBtn" class="btn btn-danger" disabled>
+            <span class="btn-text">Reset</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Keyboard Shortcuts</h2>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-item">
+          <kbd>Space</kbd>
+          <span>Start / Pause current timer</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>L</kbd>
+          <span>Record Lap (Stopwatch mode only)</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>R</kbd>
+          <span>Reset active timer</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>T</kbd>
+          <span>Cycle between panels (Stopwatch → Timer → Pomodoro)</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>Esc</kbd>
+          <span>Close this shortcuts dialog</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

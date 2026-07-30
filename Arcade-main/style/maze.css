@@ -1,0 +1,100 @@
+.maze-grid {
+    display: grid;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.maze-tile {
+    background: rgba(18, 12, 36, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    aspect-ratio: 1;
+    position: relative;
+}
+
+.maze-tile:hover:not(.locked) {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.02);
+}
+
+.maze-tile.start-row {
+    border-bottom: 2px dashed rgba(5, 217, 232, 0.4);
+}
+
+.maze-tile.exit-row {
+    border-top: 2px dashed rgba(57, 255, 20, 0.4);
+}
+
+/* Safe tile state (when flashing or clicked correctly) */
+.maze-tile.correct-path {
+    background: rgba(57, 255, 20, 0.12) !important;
+    border-color: var(--neon-green) !important;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+/* Incorrect step state (red glitch flash) */
+.maze-tile.incorrect-path {
+    background: rgba(255, 42, 95, 0.35) !important;
+    border-color: var(--neon-red) !important;
+    box-shadow: 0 0 12px var(--neon-red);
+    animation: shakeGlitch 0.25s linear;
+}
+
+/* Dynamic display flash show during Phase 1 */
+.maze-tile.flash-show {
+    background: rgba(5, 217, 232, 0.2) !important;
+    border-color: var(--neon-blue) !important;
+    box-shadow: var(--glow-blue);
+    transform: scale(1.03);
+}
+
+/* Token indicator on grid cell */
+.maze-token-wrapper {
+    width: 60%;
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.maze-token-wrapper svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--token-color, var(--neon-blue));
+    filter: drop-shadow(0 0 5px var(--token-color));
+}
+
+@keyframes shakeGlitch {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-3px, 1px) rotate(-1deg); }
+    40% { transform: translate(2px, -1px) rotate(1deg); }
+    60% { transform: translate(-2px, -2px) rotate(0deg); }
+    80% { transform: translate(3px, 2px) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .maze-grid {
+        gap: 4px;
+        padding: 8px;
+    }
+    .maze-tile {
+        border-radius: 4px;
+    }
+}

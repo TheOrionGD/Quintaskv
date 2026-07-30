@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Arcade: Champion Selection</title>
+    <link rel="stylesheet" href="../style/common.css">
+    <link rel="stylesheet" href="../style/setup.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <div class="app-container">
+        <!-- Header Console Bar -->
+        <header class="app-header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 512 512">
+                    <path d="M432 176H80c-26.51 0-48 21.49-48 48v192c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V224c0-26.51-21.49-48-48-48zm-224 192c0 8.84-7.16 16-16 16h-32v32c0 8.84-7.16 16-16 16h-32c-8.84 0-16-7.16-16-16v-32h-32c-8.84 0-16-7.16-16-16v-32c0-8.84 7.16-16 16-16h32v-32c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v32h32c8.84 0 16 7.16 16 16v32zm144-16c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32zm64 64c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32zM176 64h160c8.84 0 16 7.16 16 16v48H160V80c0-8.84 7.16-16 16-16z"/>
+                </svg>
+                <h1 class="logo-text">NEON ARCADE</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>SYSTEM SETUP ONLINE</span>
+            </div>
+        </header>
+
+        <!-- MAIN SETUP SCREEN -->
+        <main class="screen">
+            <div class="setup-container">
+                <div class="setup-header">
+                    <h2>Setup Your Champions</h2>
+                    <p style="color: #64748b; font-size: 0.95rem; margin-top: 4px;">Assign user handles, unique colors, and digital avatars.</p>
+                </div>
+
+                <!-- Setup Card Grid (Injected Dynamically) -->
+                <div id="player-setup-grid" class="setup-grid">
+                    <!-- Javascript will inject customizable cards here -->
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="setup-actions">
+                    <button id="btn-back-to-landing" class="btn-secondary">Back to Hub</button>
+                    <button id="btn-start-game" class="btn-primary">Launch Game</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../script/common.js"></script>
+    <script src="../script/setup.js"></script>
+</body>
+</html>
