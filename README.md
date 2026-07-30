@@ -27,23 +27,23 @@ This repository acts as the central catalog and unified deployment platform for 
 
 ## 🚀 The Projects
 
-### [Task 1: CodeChallenge Pro](../task%201/CodeChallenge-Pro-main/)
+### [Task 1: CodeChallenge Pro](./CodeChallenge-Pro-main/)
 **A Premium, Interactive Coding Playground & Skill Metrics Platform.**
 Built as a single-page application (SPA) using vanilla web technologies, this platform simulates a professional IDE environment. Features include localized state persistence, dynamic line-number synchronization, a custom mock compiler terminal, and responsive glassmorphism layouts.
 
-### [Task 2: ChronoTimer Utility](../task%202/ChronoTimer-Utility-main/)
+### [Task 2: ChronoTimer Utility](./ChronoTimer-Utility-main/)
 **A High-Precision Timing & Productivity Console.**
 A robust tool designed to bypass background-throttling issues in modern browsers. Incorporates a centisecond-accurate stopwatch, a countdown timer with SVG visualizers, and a Pomodoro focus tracker. Includes a custom Web Audio API synthesizer for programmatic notification sweeps and clicks.
 
-### [Task 3: Neon Arcade](../task%203/Arcade-main/)
+### [Task 3: Neon Arcade](./Arcade-main/client/)
 **A Zero-Dependency Local-Multiplayer Strategy Portal.**
 A highly stylized cyberpunk gaming hub featuring 6 unique arenas (Tic-Tac-Toe, Dots & Boxes, Dice Race, Maze Memory, Reflex Arena, and Cyber Type Battle). Employs `sessionStorage` for cross-page state sharing, HTML5 canvas for particle confetti engines, and modular ES6 architectures.
 
-### [Task 4: Professional Portfolio (Legacy)](../task%204/Portfolio-Legacy-main/)
+### [Task 4: Professional Portfolio (Legacy)](./Portfolio-Legacy-main/)
 **An Interactive Digital Identity Showcase.**
 Engineered to serve as a digital resume showcasing academic achievements and software projects. Prioritizes a clean "Red + Silver" design system, lightning-fast first-contentful paint speeds, micro-animations, and future-proof architectures ready for CMS or serverless integration.
 
-### [Task 5: WeatherScope (Zorynth Radar)](../task%205/Zorynth-Radar-main/)
+### [Task 5: WeatherScope (Zorynth Radar)](./Zorynth-Radar-main/)
 **Meteorological Insights & Weather Operations Console.**
 A comprehensive weather application featuring a Node.js/Express backend and an interactive frontend interface. Capable of real-time data fetching, user authentication, smart weather alerts (temperature, humidity, wind), and immersive 3D WebGL visualizations. 
 
@@ -60,7 +60,7 @@ To view the catalog locally:
 3. Use the beautifully styled catalog cards to launch into any of the 5 applications.
 
 ### GitHub Pages Setup
-If deploying to GitHub Pages, ensure that all task directories (`task 1`, `task 2`, etc.) are hosted in the **same repository** as this catalog or update the relative paths in `index.html` to point to their respective deployment URLs.
+If deploying to GitHub Pages, the flat directory structure (with each project folder in the root alongside this catalog) ensures that all relative paths in `index.html` and this README will work correctly out of the box.
 
 ---
 
